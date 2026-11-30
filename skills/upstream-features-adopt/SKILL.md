@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires git, the `gh` CLI (authenticated), Node.js 22+ and npm registry access. The API diff covers npm packages; other ecosystems get the bump without a diff.
 metadata:
   author: tada5hi
-  version: "2026.11.21"
+  version: "2026.11.30"
 allowed-tools: Bash(gh:*) Bash(npm:*) Bash(git:*) Bash(node:*) Bash(grep:*) Bash(wc:*) Read Grep Glob Edit Write
 ---
 
@@ -171,9 +171,9 @@ Group the entries by group name; each bump is a section in its group's issue (`r
 Only when the user asks for that entry; a check never adopts.
 
 1. Install the version in the section heading in every workspace that declares the package.
-2. Apply `Proposal` at the places in `Local` and those the search finds. For `simplifies`, switch the callers to the new API, then delete the local code, its spec when only that code needed it, and any `Upstream:` (see `upstream-fixes-track`) or workaround comment. For `hardens` and `improves`, use the feature there and add a spec for the gain when it is observable (a timeout, a refused input).
+2. Apply `Proposal` at the places in `Local` and those the search finds. For `simplifies`, switch the callers to the new API, then delete the local code the feature replaces, its spec when only that code needed it, and any `Upstream:` (see `upstream-fixes-track`) or workaround comment the feature makes obsolete. Keep a wrapper that supplies what `Proposal` says the feature lacks (an option, a theme part, a type narrowing); step 4 tracks it. For `hardens` and `improves`, use the feature there and add a spec for the gain when it is observable (a timeout, a refused input).
 3. Run the project's checks (lint, build, tests, typecheck). Keep the callers' specs green; a spec failing because the new API behaves differently is a difference to report, not to silence.
-4. **A gap the feature leaves stays tracked.** When the adoption keeps a local workaround in one of the user's own libraries (the feature lacks an option, a theme part, a type narrowing), run `upstream-fixes-track` Mode 1 for it in the same pass: the upstream issue, its entry in the project's tracking issue and the `Upstream:` comment. An upstream issue without a tracking entry is forgotten once this issue closes.
+4. **A gap the feature leaves stays tracked.** When the adoption keeps a local workaround for a gap in one of the user's own libraries (the feature lacks an option, a theme part, a type narrowing), run `upstream-fixes-track` Mode 1 for it in the same pass: the upstream issue, its entry in the project's tracking issue and the `Upstream:` comment. An upstream issue without a tracking entry is forgotten once this issue closes.
 5. Tick the entry's box in the same change set (the stale block may be left; the next write re-renders it). Commit as `refactor: adopt <API> from <package> <version>` (a `hardens` entry that fixes a failure as `fix:`) or per the project's conventions.
 
 A declined entry is ticked with `declined: <reason>` appended to its box line, so later passes skip it.
