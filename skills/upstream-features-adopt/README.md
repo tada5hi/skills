@@ -47,7 +47,7 @@ The agent may also use it after you merge dependency bumps (Dependabot, Renovate
 2. Diffs each bump's published API with the bundled `scripts/upgrades.mjs`, reads changed declaration files and the release notes between the two versions.
 3. Matches each new API against your code and keeps only the ones with local code it can name.
 4. Shows you the new issue sections and `checked` marker, then creates or appends to the group's issue once you agree. A group with no entries gets no issue; when one is open it offers to update just the `checked` marker, otherwise the next check repeats those bumps.
-5. **Adopt.** When you ask for an entry, installs the version if needed, applies the proposal, deletes the local code, runs lint, build, tests and typecheck, ticks the box, and commits as `refactor: adopt <API> from <package> <version>` (or per the project's conventions).
+5. **Adopt.** When you ask for an entry, installs the version if needed, applies the proposal, deletes the local code the feature replaces, runs lint, build, tests and typecheck, ticks the box, and commits as `refactor: adopt <API> from <package> <version>` (or per the project's conventions). A workaround it must keep for a gap in one of your own libraries is tracked in the same pass through [upstream-fixes-track](../upstream-fixes-track/): the upstream issue, its tracking entry and the `Upstream:` comment.
 
 ## Requirements
 
@@ -79,7 +79,7 @@ Removed or newly deprecated names your code uses are reported in the chat as upg
 - **Declining is recorded.** A declined entry is ticked with `declined: <reason>` so later checks skip it.
 - **Patches are skipped** unless you ask; bumps are checked in batches of ten, most severe first.
 - **The `checked` marker moves only when a package's whole range was checked.** A check stopped early repeats the remaining bumps next time.
-- **Gaps you still wait on** in your own libraries are [upstream-fixes-track](../upstream-fixes-track/).
+- **Gaps you still wait on** in your own libraries are [upstream-fixes-track](../upstream-fixes-track/); a gap an adoption leaves behind is tracked there in the same pass.
 
 ## License
 
