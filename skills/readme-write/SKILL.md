@@ -1,11 +1,11 @@
 ---
 name: readme-write
-description: Write or overhaul a project README in a hero-led style — centered logo, one-line pitch, a few meaningful badges, a "Why <project>?" section with a comparison table, theme-aware SVG diagrams, and reference sections (usage, options, API, notes) verified against the source. Use when asked to write, rewrite, improve or "make beautiful" a README, when a README is just a heading, an install line and an API dump, when a rename, monorepo split or API overhaul left READMEs stale, when a package needs its first real README, or when asked for a project logo, diagrams or a "Why …?" section. Geared to npm packages and monorepos.
+description: Write or overhaul a project README in a hero-led style — centered logo, one-line pitch, a few meaningful badges, a "Why <project>?" section with a comparison table, theme-aware SVG diagrams, and reference sections (usage, options, API, notes) verified against the source. Use when asked to write, rewrite, improve or "make beautiful" a README, when a README is just a heading, an install line and an API dump, when a rename, monorepo split or API overhaul left READMEs stale, when a package needs its first real README, or when asked for a project logo or mascot, diagrams or a "Why …?" section. Geared to npm packages and monorepos.
 license: Apache-2.0
 compatibility: Previews SVGs with headless Chrome or Chromium (perl for the settled renders of animated SVGs, xmllint for the well-formedness check). Type-checking samples needs the project's TypeScript toolchain.
 metadata:
   author: tada5hi
-  version: "2026.11.23"
+  version: "2026.12.11"
 allowed-tools: Bash(bash:*) Bash(npx:*) Bash(npm:*) Bash(node:*) Bash(git:*) Bash(curl:*) Read Write Edit Glob Grep
 ---
 
@@ -77,12 +77,12 @@ Put them in `.github/assets/`. `templates/logo.svg` and `templates/diagram.svg` 
 3. **The one mechanism the "Why" section promises.** The diagram draws that claim (resolution order, retry loop, what loads on demand), not a generic "sources → core → consumers" row of boxes.
 4. **What it must not look like.** Open the logos and diagrams of the author's sibling projects and choose a palette, form and silhouette that differ. Compare them at 32 px side by side: logos sharing an outline (e.g. the same rounded tile with a centred pictogram) read as one family even in different colours. Logos made in the same session for different projects must differ in form, not only in palette.
 
-Unless the project already has a logo, draw two or three concepts, preview them, and show them to the user side by side (an HTML page or the preview PNGs) to choose from. Concepts differ in composition (form, pictogram, layout), not only in colour. Drop a concept that reads as something else at a glance (a branch line ending in a hexagon can look like a stethoscope).
+Unless the project already has a logo, or the owner asks for a new one such as a mascot, draw two or three concepts, preview them, and show them to the user side by side (an HTML page or the preview PNGs) to choose from. Concepts differ in composition (form, pictogram, layout), not only in colour. Drop a concept that reads as something else at a glance (a branch line ending in a hexagon can look like a stethoscope).
 
 **Logo** (256 × 256):
 
-- Choose the form from the project, not the template: a translucent rounded tile with a two-stop gradient and thin gradient edge, a free-standing pictogram, a background that belongs to the motif (a nebula around a cluster, a page behind a document), or a badge or seal. It must read on GitHub's light (`#ffffff`) and dark (`#0d1117`) pages: mid-tone colours, translucent fills, or CSS variables redefined under `@media (prefers-color-scheme: dark)`.
-- A pictogram of the mechanism, built from the project's own objects, not of the name.
+- Choose the form from the project, not the template: a translucent rounded tile with a two-stop gradient and thin gradient edge, a free-standing pictogram, a background that belongs to the motif (a nebula around a cluster, a page behind a document), a badge or seal, or a mascot: a character that stands in for the project (rapiq's Q-tailed ghost). Draw a mascot only when the owner asks for one or picks it among the concepts, and follow `references/mascot.md` (template: `templates/mascot.svg`). The logo must read on GitHub's light (`#ffffff`) and dark (`#0d1117`) pages: mid-tone colours, translucent fills, or CSS variables redefined under `@media (prefers-color-scheme: dark)`.
+- A pictogram of the mechanism, built from the project's own objects, not of the name. A mascot carries the mechanism in its body or a prop instead.
 - One or two SMIL animations (`animateMotion` along paths, `animate` on `opacity`, `animateTransform` to slide or fan elements in), with staggered negative `begin` offsets so motion is under way on load. Run one pass and settle (`repeatCount="1" fill="freeze"`): a README image cannot be paused, and motion over 5 seconds without a pause control fails WCAG 2.2.2. A perpetual loop is the owner's call, not a default.
 - Write the settled state into the static attributes (e.g. `transform="rotate(16 128 204)"` beside the `animateTransform` that ends there), so renderers without SMIL show the finished picture, not the first frame.
 - A `<title>`. Prefix every `id` per file (`ae-`, `sy-`): ids are global when several SVGs share a page.
@@ -138,4 +138,5 @@ Run every check; fix and re-run until all pass.
 ## Examples
 
 - [`amqp-extension`](https://github.com/tada5hi/amqp-extension): hero, "Why amqp-extension?" with an amqplib comparison table and a side-by-side sample, animated logo, Options / API / Notes.
+- [`rapiq`](https://github.com/tada5hi/rapiq): mascot logo, a ghost whose tail turns its silhouette into a Q.
 - [`hubwire`](https://github.com/tada5hi/synergos): monorepo landing page with a Packages table, a sub-package logo variant, and theme-aware architecture, resolution and retry diagrams.
