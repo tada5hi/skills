@@ -1,0 +1,24 @@
+<svg width="256" height="256" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="xx-title">
+    <!-- Template: rapiq's mascot (https://github.com/tada5hi/rapiq), a Q-tailed ghost listening on its antenna.
+         Replace the xx- id prefix, the {{placeholder}}, the colour and the character: the ghost belongs to rapiq.
+         Keep the technique (references/mascot.md): a character from the project's own job, a silhouette that hides a
+         letter of the name (the tail is the Q), flat shapes from circles, arcs and round strokes, one body colour that
+         reads on #ffffff and #0d1117, white eyes with pupils offset to give a gaze. -->
+    <title id="xx-title">{{project}} mascot: {{describe the character and its trait}}</title>
+
+    <!-- antenna: the trait that carries the mechanism (listening for the query) -->
+    <path d="M58 31V18" stroke="#6d5cff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="58" cy="12" r="7" fill="#6d5cff"/>
+
+    <!-- body: a dome on a scalloped hem, four arcs of equal radius -->
+    <path d="M18 70A40 40 0 0 1 98 70V100a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0Z" fill="#6d5cff"/>
+
+    <!-- tail: curls out of the hem so the silhouette reads as a Q -->
+    <path d="M94 102c4 10 12 16 20 10" stroke="#6d5cff" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- eyes: white, pupils offset up and right, a glance at the antenna -->
+    <circle cx="45" cy="66" r="8" fill="#ffffff"/>
+    <circle cx="71" cy="66" r="8" fill="#ffffff"/>
+    <circle cx="46" cy="62" r="3.6" fill="#14141f"/>
+    <circle cx="72" cy="62" r="3.6" fill="#14141f"/>
+</svg>

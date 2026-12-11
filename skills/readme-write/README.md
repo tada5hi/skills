@@ -12,7 +12,7 @@ Most READMEs say what a project is, not why anyone would use it. A better one ne
 | Concern | Without it | With readme-write |
 |---|---|---|
 | **The pitch** | A feature list | A "Why …?" section with a Concern / Without it / With it table from the reader's side |
-| **Visuals** | No logo, or a diagram unreadable in dark mode | Logo concepts for you to choose from, and diagrams with CSS variables, a dark-mode block and every label on a panel |
+| **Visuals** | No logo, or a diagram unreadable in dark mode | Logo concepts (emblem, pictogram or mascot) for you to choose from, and diagrams with CSS variables, a dark-mode block and every label on a panel |
 | **Previews** | SVG never looked at | `scripts/preview-svg.sh` renders light, dark, mismatch and inverse PNGs, plus settled renders for animated SVGs |
 | **Samples** | Written from memory | Type-checked with `npx tsc --noEmit` in a temporary file that is deleted afterwards |
 | **Existing content** | Lost in the rewrite | The old README's capabilities are inventoried first, and every removed explanation is mapped to where it went |
@@ -36,6 +36,7 @@ npx skills add tada5hi/skills --skill='readme-write'
 - "rewrite the README"
 - "make the README beautiful"
 - "draw a logo and a diagram for the README"
+- "make a mascot logo for this project"
 - "add a Why section"
 
 The agent may also use it when a README is just a heading, an install line and an API dump, when a rename, monorepo split or API overhaul left READMEs stale, or when a package needs its first real README.
