@@ -36,6 +36,10 @@ to offer the owner, e.g. when the logo is only a letter mark of the name; never 
 
 ---
 
+<!-- The only star request in the README. Monorepo: root README only. Keep the owner's own wording if there is one. -->
+> [!NOTE]
+> If you find {{project}} useful, please consider giving it [a star on GitHub](https://github.com/{{owner}}/{{repo}}). Thanks! ⭐
+
 ## Why {{project}}?
 
 {{The problem: what every project ends up writing by hand, and where that goes wrong. New text: the hero's pitch and lines stay in the hero.}}
@@ -51,9 +55,6 @@ to offer the owner, e.g. when the logo is only a letter mark of the name; never 
     <!-- The alt text is all a screen reader gets: state the whole flow, like the SVG's <desc>. -->
     <img src="./.github/assets/{{diagram}}.svg" alt="{{The whole flow the diagram shows, in one or two sentences}}" width="100%" />
 </p>
-
-<!-- The only star request in the README. Monorepo: root README only. Keep the owner's own wording if there is one. -->
-> If you find {{project}} useful, please consider giving it [a star on GitHub](https://github.com/{{owner}}/{{repo}}). Thanks! ⭐
 
 <!-- Only for a long README: GitHub has its own outline button, npm has none. -->
 **Table of Contents**
