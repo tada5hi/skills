@@ -52,6 +52,9 @@ to offer the owner, e.g. when the logo is only a letter mark of the name; never 
     <img src="./.github/assets/{{diagram}}.svg" alt="{{The whole flow the diagram shows, in one or two sentences}}" width="100%" />
 </p>
 
+<!-- The only star request in the README. Monorepo: root README only. Keep the owner's own wording if there is one. -->
+> If you find {{project}} useful, please consider giving it [a star on GitHub](https://github.com/{{owner}}/{{repo}}). Thanks! ⭐
+
 <!-- Only for a long README: GitHub has its own outline button, npm has none. -->
 **Table of Contents**
 - [Installation](#installation)
