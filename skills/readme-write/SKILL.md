@@ -34,6 +34,7 @@ Copy `templates/readme.md` and fill in its `{{placeholders}}`, in this order:
 | Section | Content |
 |---------|---------|
 | Hero | One centered block: logo and `<h1>` (a wordmark SVG in their place is an option the owner picks, e.g. when the logo is only a letter mark of the name), a badge row, the pitch (bold, under 120 characters, same sentence as the `package.json` description) plus one or two lines on what the reader stops writing, and a nav row linking the main sections; then `---`. Close the hero with a short, left-aligned sample (about ten lines) only when one program expresses the library; leave it out for a service or platform, a monorepo landing page, or a library no single snippet represents. Center every hero line, including in an existing README that aligns them differently; keep the existing order |
+| Star request | A `> [!NOTE]` directly below the `---` that closes the hero, above `Why` (Step 4) |
 | `## Why <project>?` | Opens with the problem in the reader's words (the hero's pitch and lines stay in the hero), then a **Concern / Without it / With it** table. Add a short sample here only when the hero has none and one helps |
 | Diagram | One SVG that shows the mechanism (data flow, resolution order, retry loop), where the text needs it |
 | `**Table of Contents**` | Only for a long README. Bold label, nested list, not a `##` heading (GitHub has an outline button; npm has none) |
@@ -115,6 +116,7 @@ Open every PNG the script wrote and check: overlapping labels, text running out 
 - Every sample imports from the package name, uses real option names, and fits without scrolling.
 - Rules after the sample, as bullets or a table. Use a table for more than three entries of the same shape (options, hooks, routings, exports).
 - Badges: three or four that measure something (version, CI, coverage), with alt text; no decorative or popularity badges. Same badge style across root and packages, with a version badge per package in the Packages table.
+- Star request: one per README, as a `> [!NOTE]` directly below the hero. Use the template's sentence and link the repository root, where the Star button is, not `/stargazers`. No star count, no reward for starring, and no promise of release notifications (those come from GitHub's Watch settings). In a monorepo, only the root README carries it. Keep a request the owner already wrote, and leave it out when the owner does not want one.
 - Images in package READMEs: npm resolves relative paths against the repository's default branch, never the tarball, so a published version shows whatever the branch holds today. Pin them to a tag or commit, or serve them from the published package via jsDelivr. The root README can use relative paths. Details and cache times: `references/rendering.md`.
 
 ## Step 5: Verify
@@ -131,7 +133,7 @@ Run every check; fix and re-run until all pass.
 
 - Second person, present tense, plain sentences.
 - Follow the repository's prose conventions (`AGENTS.md`, contributing guide), e.g. a ban on the em dash or British spelling.
-- No marketing adjectives, no emoji in headings or as bullets beyond the project's existing style, no AI attribution.
+- No marketing adjectives, no emoji in headings or as bullets beyond the project's existing style (the ⭐ that closes the star request is the one exception), no AI attribution.
 - Descriptive link text, never "here".
 - State what is lost, duplicated or never retried.
 
