@@ -40,6 +40,19 @@ to offer the owner, e.g. when the logo is only a letter mark of the name; never 
 > [!NOTE]
 > If you find {{project}} useful, please consider giving it [a star on GitHub](https://github.com/{{owner}}/{{repo}}). Thanks! ⭐
 
+<!-- One entry per ## section below, in order; nest a section's ### subsections under it where a reader looks them up. Leave it out only when fewer than five sections follow. -->
+## Table of Contents
+
+- [Why {{project}}?](#why-{{project}})
+- [Installation](#installation)
+- [Usage](#usage)
+    - [{{Concept}}](#{{concept}})
+- [Options](#options)
+- [API](#api)
+- [Notes](#notes)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Why {{project}}?
 
 {{The problem: what every project ends up writing by hand, and where that goes wrong. New text: the hero's pitch and lines stay in the hero.}}
@@ -55,16 +68,6 @@ to offer the owner, e.g. when the logo is only a letter mark of the name; never 
     <!-- The alt text is all a screen reader gets: state the whole flow, like the SVG's <desc>. -->
     <img src="./.github/assets/{{diagram}}.svg" alt="{{The whole flow the diagram shows, in one or two sentences}}" width="100%" />
 </p>
-
-<!-- Only for a long README: GitHub has its own outline button, npm has none. -->
-**Table of Contents**
-- [Installation](#installation)
-- [Usage](#usage)
-- [Options](#options)
-- [API](#api)
-- [Notes](#notes)
-- [Contributing](#contributing)
-- [License](#license)
 
 ## Installation
 

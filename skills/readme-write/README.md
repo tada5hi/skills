@@ -48,7 +48,7 @@ The agent may also use it when a README is just a heading, an install line and a
 1. Inventories the existing README and reads the public surface from the barrel file and every module it exports.
 2. Drafts the "Why" table: what you write today, what the project takes off your hands, the shortest sample that shows it.
 3. Derives a visual identity from the project, draws two or three logo concepts for you to choose from, and draws diagrams of the mechanism, previewing each in four renders.
-4. Writes the sections from `templates/readme.md`: hero, Why, diagram, installation, usage, options, API, notes.
+4. Writes the sections from `templates/readme.md`: hero, table of contents, Why, diagram, installation, usage, options, API, notes.
 5. Verifies: type-checks samples, checks behavioural claims and anchors, runs the project's lint, updates agent docs that list `.github/assets/`, and reviews the diff for lost capability documentation.
 
 ## Requirements

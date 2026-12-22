@@ -35,9 +35,9 @@ Copy `templates/readme.md` and fill in its `{{placeholders}}`, in this order:
 |---------|---------|
 | Hero | One centered block: logo and `<h1>` (a wordmark SVG in their place is an option the owner picks, e.g. when the logo is only a letter mark of the name), a badge row, the pitch (bold, under 120 characters, same sentence as the `package.json` description) plus one or two lines on what the reader stops writing, and a nav row linking the main sections; then `---`. Close the hero with a short, left-aligned sample (about ten lines) only when one program expresses the library; leave it out for a service or platform, a monorepo landing page, or a library no single snippet represents. Center every hero line, including in an existing README that aligns them differently; keep the existing order |
 | Star request | A `> [!NOTE]` directly below the `---` that closes the hero, above `Why` (Step 4) |
+| `## Table of Contents` | Under the hero and the star request, above the Why section: a list with one entry per `##` section that follows, in order, each linking to its anchor. Where a section's `###` subsections are what a reader looks up (one per concept, class or command), nest them under its entry; stop at that level. The nav row picks the three to five main sections; this list is complete. Leave it out only when fewer than five sections follow |
 | `## Why <project>?` | Opens with the problem in the reader's words (the hero's pitch and lines stay in the hero), then a **Concern / Without it / With it** table. Add a short sample here only when the hero has none and one helps |
 | Diagram | One SVG that shows the mechanism (data flow, resolution order, retry loop), where the text needs it |
-| `**Table of Contents**` | Only for a long README. Bold label, nested list, not a `##` heading (GitHub has an outline button; npm has none) |
 | `## Installation` | Install command, module format, Node range, notable peer dependencies |
 | `## Usage` / topic sections | One `##` per concept, sample first, rules after |
 | `## Options` / `## Hooks` | Tables: name, type, default, description |
@@ -125,7 +125,7 @@ Run every check; fix and re-run until all pass.
 
 1. **Type-check every sample.** Paste the samples into a uniquely named temporary file the `tsconfig` covers (e.g. `test/readme-samples.tmp.ts`), add `declare const` stubs for the reader's own objects (`logger`, `repository`), run `npx tsc --noEmit`, then delete the file, also when the check fails. In a JavaScript-only project, run the samples with `node` instead. For checks that keep running in CI, suggest `typescript-docs-verifier` or `embedme --verify` to the user.
 2. **Check every behavioural claim** against the code from Step 1: defaults, what resolves or rejects, what is acked, what is retried, and that each sample shows what its table row promises. If the code contradicts what the README should promise, document what the code does and tell the user; never change the code silently.
-3. **Check links and anchors**: every `#anchor` in the nav row and the ToC matches a heading (`## Why foo?` → `#why-foo`).
+3. **Check links and anchors**: every `#anchor` in the nav row and the Table of Contents matches a heading (`## Why foo?` → `#why-foo`; a heading that leads with an emoji keeps the hyphen of the space after it: `## ✨ Why foo?` → `#-why-foo`), and the Table of Contents lists every `##` section below it, in order.
 4. Run the project's lint, and update agent docs (`.agents/structure.md`) that list `.github/assets/`.
 5. **Review the README diff for lost capability documentation.** Map every removed explanation and example to its retained or corrected location, or to verified dedicated documentation with a README explanation and direct link. A list of exported names is not coverage. Restore unexplained omissions before finishing.
 
