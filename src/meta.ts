@@ -60,7 +60,16 @@ export const vendors: Record<string, IVendorSkillMeta> = {
             'productivity/grilling': 'grilling',
             'productivity/writing-for-agents': 'writing-for-agents',
             'engineering/research': 'research',
+            'engineering/prototype': 'prototype',
+            'engineering/wizard': 'wizard',
+            // retro invokes writing-for-agents
+            'engineering/retro': 'retro',
+            'productivity/handoff': 'handoff',
         },
+    },
+    'antfu-skills': {
+        source: 'https://github.com/antfu/skills',
+        skills: { 'antfu-repo-security': 'antfu-repo-security' },
     },
     'dietrichgebert-ponytail': {
         source: 'https://github.com/DietrichGebert/ponytail',

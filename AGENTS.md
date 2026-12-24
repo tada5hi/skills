@@ -58,14 +58,19 @@ Each skill is a self-contained directory under `skills/` with a `SKILL.md` defin
 | [upstream-features-adopt](skills/upstream-features-adopt/) | Manual | Find what new dependency versions let a project simplify, track it in one issue per package scope, adopt on request |
 | [upstream-fixes-track](skills/upstream-fixes-track/) | Manual | Track upstream issues of your own libraries in one tracking issue per project, adopt fixes once released |
 | [vitepress-site-redesign](skills/vitepress-site-redesign/) | Manual | Turn a default-looking VitePress site into a hero-led site with tokens, sections and restyled chrome |
+| [antfu-repo-security](skills/antfu-repo-security/) | Vendor | Audit and harden GitHub repository and organization security (Actions, secrets, rulesets, npm Trusted Publishing) |
 | [codebase-design](skills/codebase-design/) | Vendor | Shared deep-module vocabulary used by tdd and improve-codebase-architecture |
 | [grill-me](skills/grill-me/) | Vendor | Manual-only shortcut that starts a grilling session |
 | [grilling](skills/grilling/) | Vendor | Relentlessly interview users about plans until decision trees are resolved |
+| [handoff](skills/handoff/) | Vendor | Compact the conversation into a handoff document for another agent (manual only) |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/) | Vendor | Find deepening opportunities and report them as HTML (manual only) |
 | [ponytail](skills/ponytail/) | Vendor | Force the laziest solution that actually works — YAGNI, stdlib-first, minimal code |
+| [prototype](skills/prototype/) | Vendor | Build a throwaway prototype to answer a design question |
 | [research](skills/research/) | Vendor | Research a question against primary sources in a background agent, findings saved as Markdown |
+| [retro](skills/retro/) | Vendor | Retrospective on a coding session that improves the agent's environment (manual only) |
 | [security-audit](skills/security-audit/) | Vendor | Source-first security audits with coverage-led hunting and independent validation |
 | [tdd](skills/tdd/) | Vendor | Test-driven development with red-green-refactor loops |
+| [wizard](skills/wizard/) | Vendor | Generate an interactive bash wizard for steps only a human can perform |
 | [writing-for-agents](skills/writing-for-agents/) | Vendor | Write skills, AGENTS.md and CLAUDE.md so agents follow them predictably |
 
 ## Detailed Guides
