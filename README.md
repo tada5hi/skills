@@ -130,6 +130,7 @@ Skills marked *vendor* are synced from another repository; the source is linked.
 | [commit-message-generate](skills/commit-message-generate/) | Generate a Conventional Commits message for uncommitted changes |
 | [vitepress-site-redesign](skills/vitepress-site-redesign/) | Turn a default-looking VitePress site into a hero-led site with design tokens, landing sections and restyled chrome |
 | [writing-for-agents](skills/writing-for-agents/) | Write skills, `AGENTS.md` and `CLAUDE.md` so agents reach and follow them predictably (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| [retro](skills/retro/) | Review a coding session and propose fixes to the agent's environment: checks, pointers, leaner steering files (*vendor*, *manual only*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
 
 ### Planning
 
@@ -143,6 +144,9 @@ Skills marked *vendor* are synced from another repository; the source is linked.
 | [grill-me](skills/grill-me/) | Start a `grilling` session on demand (*vendor*, *manual only*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
 | [plan-status-report](skills/plan-status-report/) | Report progress on a plan file against the current codebase |
 | [research](skills/research/) | Research a question against primary sources in a background agent and save the cited findings as Markdown (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| [prototype](skills/prototype/) | Build a throwaway logic demo or UI variants to answer one design question (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| [wizard](skills/wizard/) | Generate a bash wizard that walks a person through steps only they can do: credentials, CI secrets, dashboards, cutovers (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
+| [handoff](skills/handoff/) | Compact the session into a handoff document for the next agent (*vendor*, *manual only*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
 
 ### Development workflow
 
@@ -161,6 +165,7 @@ Skills marked *vendor* are synced from another repository; the source is linked.
 |---|---|
 | [type-boundaries-audit](skills/type-boundaries-audit/) | Find `as` casts and utility calls that hide property name mismatches in TypeScript |
 | [security-audit](skills/security-audit/) | Audit trust boundaries with coverage-led hunting, independent validation and source-grounded reports (*vendor*, [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)) |
+| [antfu-repo-security](skills/antfu-repo-security/) | Audit and harden GitHub repository and organization settings: Actions workflows, secrets, rulesets, npm Trusted Publishing (*vendor*, [antfu/skills](https://github.com/antfu/skills)) |
 | [impact-analyze](skills/impact-analyze/) | Trace every consumer of a type, function or constant across a TypeScript monorepo |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/) | Find deepening opportunities, present them as an HTML report, then grill through the one you pick (*vendor*, *manual only*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
 | [codebase-design](skills/codebase-design/) | Shared vocabulary for deep modules, seams and interfaces, used by `tdd` and `improve-codebase-architecture` (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
