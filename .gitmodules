@@ -7,3 +7,6 @@
 [submodule "vendor/cloudflare-security-audit"]
 	path = vendor/cloudflare-security-audit
 	url = https://github.com/cloudflare/security-audit-skill
+[submodule "vendor/antfu-skills"]
+	path = vendor/antfu-skills
+	url = https://github.com/antfu/skills
