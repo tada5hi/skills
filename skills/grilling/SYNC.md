@@ -1,5 +1,5 @@
 # Sync Info
 
 - **Source:** `vendor/mattpocock-skills/skills/productivity/grilling`
-- **Git SHA:** `abeeaf95660ba9e8b7c753eb38f441ca707a8823`
-- **Synced:** 2026-11-21
+- **Git SHA:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194`
+- **Synced:** 2026-12-24
