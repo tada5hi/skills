@@ -11,8 +11,8 @@
 |---|---|---|
 | **New repositories** | Remember to add each one after publishing | The scan lists every public repository of the configured owners that is not on the list |
 | **Dead entries** | Spot archived, private or deleted repositories by chance | The scan reports gone, archived, private and renamed repositories; the entries are removed or updated |
-| **Monorepo packages** | Compare package folders with the list by hand | Reports packages that appeared in or vanished from each monorepo |
-| **npm** | Find deprecated packages when a user complains | Reports deprecated and unpublished packages |
+| **Descriptions** | Notice months later that a description names a removed feature | Reports every entry whose README changed since the last refresh, so the description is compared with it |
+| **npm** | Find deprecated packages when a user complains | Reports entries whose npm packages are all deprecated |
 | **Exclusions** | Reject the same repository again every time | Records each exclusion with a reason in the list's `package-list` config comment, so it is not proposed again |
 
 ## Installation
@@ -44,7 +44,7 @@ The agent may also use it after you publish a new package, or when the [package-
 2. Runs the bundled `scripts/scan.mjs`, which reads the list and prints a Markdown report of every finding.
 3. Decides each finding: adds, removes, renames or excludes entries, and asks you in one question about repositories it cannot classify.
 4. Keeps the entry format strict and the `## Contents` section in sync.
-5. Re-runs the scan until every section is empty.
+5. Sets the `refreshed:` date and re-runs the scan until every section is empty.
 6. Shows you the diff summary and waits for your go, then commits, pushes the branch and opens a pull request, then removes the temporary directory.
 
 ## Requirements
@@ -56,7 +56,7 @@ The agent may also use it after you publish a new package, or when the [package-
 
 ## Output
 
-A pull request against the list repository titled `chore: refresh package list`, with a body that lists the added, removed and excluded repositories and packages. A list without a `package-list` config comment gets one as the first change, with `owners:` set to the list's owner plus every org already linked from its entries and an empty `exclude:`.
+A pull request against the list repository titled `chore: refresh package list`, with a body that lists the added, removed and excluded repositories and the changed descriptions. A list without a `package-list` config comment gets one as the first change, with `owners:` set to the list's owner plus every org already linked from its entries and an empty `exclude:`.
 
 ## Notes
 

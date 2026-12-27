@@ -43,13 +43,15 @@ async function mapLimit(items, limit, fn) {
 }
 
 const ENTRY_START = /^- (?:\*\*)?\[[^\]]+\]\(https:\/\/github\.com\//;
-// A trailing backslash (Markdown line break) announces the `**Packages**` block.
-const ENTRY = /^- \*\*\[([^\]]+)\]\(https:\/\/github\.com\/([^/\s)]+\/[^/\s)]+)\)\*\* – (.+?)(\\)?$/;
-const ITEM = /^ {2}- `(?:(\w+): )?([^`\s]+)`$/;
+const ENTRY = /^- \*\*\[([^\]]+)\]\(https:\/\/github\.com\/([^/\s)]+\/[^/\s)]+)\)\*\* – (.+\.)$/;
 
 export function parseList(source) {
     const markdown = source.replace(/\r\n?/g, '\n');
-    const config = { owners: [], exclude: new Map() };
+    const config = {
+        owners: [], 
+        refreshed: undefined, 
+        exclude: new Map(), 
+    };
     const block = markdown.match(/<!--\s*package-list\b([\s\S]*?)-->/);
     let inExclude = false;
 
@@ -60,13 +62,15 @@ export function parseList(source) {
             config.owners = owners[1].split(',').map((s) => s.trim()).filter(Boolean);
         }
 
+        config.refreshed ??= line.match(/^\s*refreshed:\s*(\d{4}-\d{2}-\d{2})\s*$/)?.[1];
+
         if (/^\s*exclude:\s*$/.test(line)) {
             inExclude = true;
 
             continue;
         }
 
-        const ex = inExclude && line.match(/^\s*-\s+([@\w.*/-]+):\s*(.*)$/);
+        const ex = inExclude && line.match(/^\s*-\s+([\w.*/-]+):\s*(.*)$/);
 
         if (ex) {
             config.exclude.set(ex[1].toLowerCase(), ex[2].trim());
@@ -77,10 +81,7 @@ export function parseList(source) {
     const unparsed = [];
     let section = '';
 
-    const lines = markdown.replace(/<!--[\s\S]*?-->/g, '').split('\n');
-
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
+    for (const line of markdown.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
         const heading = line.match(/^## (.+)$/);
 
         if (heading) {
@@ -89,38 +90,18 @@ export function parseList(source) {
             continue;
         }
 
-        if (!ENTRY_START.test(line)) {
-            continue;
-        }
-
         const m = line.match(ENTRY);
-        const block = [];
 
-        while (/^\s+\S/.test(lines[i + 1] ?? '')) {
-            block.push(lines[++i]);
-        }
-
-        // Without a block, the entry is one npm package with the entry's name.
-        const items = block.slice(1).map((l) => l.match(ITEM));
-        const valid = m && (block.length ?
-            m[4] && block[0] === '  **Packages**' && items.length && items.every(Boolean) :
-            !m[4]);
-
-        if (!valid) {
+        if (m) {
+            entries.push({
+                section,
+                name: m[1],
+                repo: m[2],
+                description: m[3],
+            });
+        } else if (ENTRY_START.test(line)) {
             unparsed.push(line);
-
-            continue;
         }
-
-        entries.push({
-            section,
-            name: m[1],
-            repo: m[2],
-            packages: block.length ?
-                items.map((item) => ({ marker: item[1] ?? 'npm', name: item[2] })) :
-                [{ marker: 'npm', name: m[1] }],
-            description: m[3],
-        });
     }
 
     return {
@@ -130,7 +111,7 @@ export function parseList(source) {
     };
 }
 
-// Exclude keys are repositories or npm package names; `*` matches any run of characters.
+// Exclude keys are repositories; `*` matches any run of characters.
 export function isExcluded(config, name) {
     const key = name.toLowerCase();
 
@@ -185,20 +166,26 @@ async function publicPackages(repo) {
     return [...new Set(names)];
 }
 
-async function npmProblem(name) {
+// Deprecation message of a package's latest version; undefined when it is not deprecated, null when it is not on npm.
+async function npmDeprecation(name) {
     const res = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2F')}/latest`);
 
     if (res.status === 404) {
-        return 'not published';
+        return null;
     }
 
     if (!res.ok) {
-        return `registry error ${res.status}`;
+        throw new Error(`npm registry error ${res.status} for ${name}`);
     }
 
-    const manifest = await res.json();
+    return (await res.json()).deprecated || undefined;
+}
 
-    return manifest.deprecated ? `deprecated: ${manifest.deprecated}` : undefined;
+// ponytail: only a root README.md; other names or a package's own README are not watched.
+async function readmeChanges(repo, since) {
+    const path = `repos/${repo}/commits?path=README.md&per_page=100${since ? `&since=${since}T00:00:00Z` : ''}`;
+
+    return JSON.parse(await gh('api', path).catch(absent('[]'))).length;
 }
 
 async function repoInfo(repo) {
@@ -259,26 +246,25 @@ async function scan(file) {
         return problems.length ? `- ${e.repo}: ${problems.join(', ')}` : [];
     }));
 
-    const npmEntries = entries
-        .map((e) => ({ repo: e.repo, packages: e.packages.filter((p) => p.marker === 'npm').map((p) => p.name) }))
-        .filter((e) => e.packages.length && e.packages.every((p) => !p.includes('*')));
-    const actual = await mapLimit(npmEntries, 4, (e) => publicPackages(e.repo));
+    const alive = entries.filter((e, i) => infos[i]);
+    const changes = await mapLimit(alive, 8, (e) => readmeChanges(e.repo, config.refreshed));
 
-    section('Package drift', npmEntries.flatMap((e, i) => {
-        const missing = e.packages.filter((p) => !actual[i].includes(p));
-        const unlisted = actual[i].filter((p) => !e.packages.includes(p) && !isExcluded(config, p));
+    section(`README changed since ${config.refreshed ?? 'ever (no `refreshed:` date)'}`, alive.flatMap((e, i) => (
+        changes[i] ? `- ${e.repo}: ${e.description}` : []
+    )));
 
-        if (!missing.length && !unlisted.length) {
-            return [];
-        }
+    const packages = await mapLimit(alive, 4, (e) => publicPackages(e.repo));
+    const names = [...new Set(packages.flat())];
+    const deprecations = new Map((await mapLimit(names, 16, npmDeprecation)).map((d, i) => [names[i], d]));
 
-        return `- ${e.repo}${missing.length ? `\n  listed but not in the repo: ${missing.join(', ')}` : ''}${unlisted.length ? `\n  public but unlisted: ${unlisted.join(', ')}` : ''}`;
+    section('Every npm package deprecated', alive.flatMap((e, i) => {
+        const published = packages[i].filter((p) => deprecations.get(p) !== null);
+        const allDeprecated = published.length > 0 && published.every((p) => deprecations.get(p));
+
+        return allDeprecated ?
+            `- ${e.repo}: ${published.map((p) => `${p} (${deprecations.get(p)})`).join(', ')}` :
+            [];
     }));
-
-    const listedPackages = npmEntries.flatMap((e) => e.packages);
-    const problems = await mapLimit(listedPackages, 16, npmProblem);
-
-    section('npm problems', listedPackages.flatMap((p, i) => (problems[i] ? `- ${p}: ${problems[i]}` : [])));
 
     return out.join('\n');
 }
@@ -292,49 +278,41 @@ function selfTest() {
         '<!-- package-list',
         '- **[name](https://github.com/owner/repo)** – Format example, must not parse.',
         'owners: a, b',
+        'refreshed: 2026-01-31',
         'exclude:',
         '- a/old: superseded by a/new',
-        '- @a/*-console: app bundles',
+        '- a/*-console: app bundles',
         '-->',
         '## HTTP',
-        '- **[hapic](https://github.com/a/hapic)** – Tiny HTTP client.\\',
-        '  **Packages**',
-        '  - `hapic`',
-        '  - `@hapic/oauth2`',
+        '- **[hapic](https://github.com/a/hapic)** – Tiny HTTP client.',
         '- **[smob](https://github.com/a/smob)** – Deep merge.',
-        '- **[hevi-action](https://github.com/a/hevi-action)** – Runs hevi.\\',
+        '- [old](https://github.com/a/old-style) `npm: old` – Former format with a marker.',
+        '- **[block](https://github.com/a/block)** – Former format with a packages block.\\',
         '  **Packages**',
-        '  - `action: a/hevi-action`',
-        '- [old](https://github.com/a/old-style) `npm: old` – Former one-line format.',
-        '- **[no-break](https://github.com/a/no-break)** – Block without a line break.',
-        '  **Packages**',
-        '  - `no-break`',
-        '- **[no-items](https://github.com/a/no-items)** – Block without items.\\',
-        '  **Packages**',
+        '  - `block`',
+        '- **[no-period](https://github.com/a/no-period)** – No period',
         '- not an entry',
     ].join('\r\n'));
 
     assert.deepEqual(unparsed, [
-        '- [old](https://github.com/a/old-style) `npm: old` – Former one-line format.',
-        '- **[no-break](https://github.com/a/no-break)** – Block without a line break.',
-        '- **[no-items](https://github.com/a/no-items)** – Block without items.\\',
+        '- [old](https://github.com/a/old-style) `npm: old` – Former format with a marker.',
+        '- **[block](https://github.com/a/block)** – Former format with a packages block.\\',
+        '- **[no-period](https://github.com/a/no-period)** – No period',
     ]);
     assert.deepEqual(pnpmGlobs("packages:\n  - 'packages/*' # libs\n  - apps/*\nonlyBuiltDependencies:\n  - esbuild\n"), ['packages/*', 'apps/*']);
     assert.deepEqual(config.owners, ['a', 'b']);
+    assert.equal(config.refreshed, '2026-01-31');
     assert.equal(config.exclude.get('a/old'), 'superseded by a/new');
-    assert.equal(entries.length, 3);
+    assert.equal(entries.length, 2);
     assert.deepEqual(entries[0], {
         section: 'HTTP',
         name: 'hapic',
         repo: 'a/hapic',
-        packages: [{ marker: 'npm', name: 'hapic' }, { marker: 'npm', name: '@hapic/oauth2' }],
         description: 'Tiny HTTP client.',
     });
-    assert.deepEqual(entries[1].packages, [{ marker: 'npm', name: 'smob' }]);
-    assert.deepEqual(entries[2].packages, [{ marker: 'action', name: 'a/hevi-action' }]);
     assert.ok(isExcluded(config, 'A/Old'));
-    assert.ok(isExcluded(config, '@a/admin-console'));
-    assert.ok(!isExcluded(config, '@a/console-kit'));
+    assert.ok(isExcluded(config, 'a/admin-console'));
+    assert.ok(!isExcluded(config, 'a/console-kit'));
     assert.ok(!isExcluded(config, 'a/older'));
     console.log('ok');
 }

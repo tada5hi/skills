@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires network access to GitHub (the `gh` CLI or curl fetches the list) and to the npm registry or PyPI to verify a package's API.
 metadata:
   author: tada5hi
-  version: "2026.12.27"
+  version: "2026.12.28"
 allowed-tools: Bash(gh:*) Bash(curl:*) Bash(npm:*) Bash(pip:*) Bash(node:*) Bash(tar:*) Bash(unzip:*) Bash(xargs:*) Bash(mktemp:*) Bash(grep:*) Bash(rm:*) Read Grep
 ---
 
@@ -15,20 +15,14 @@ allowed-tools: Bash(gh:*) Bash(curl:*) Bash(npm:*) Bash(pip:*) Bash(node:*) Bash
 
 ## The list
 
-An awesome-style `README.md` in a GitHub repository, one entry per repository:
+An awesome-style `README.md` in a GitHub repository, one line per repository:
 
 ```md
 - **[smob](https://github.com/tada5hi/smob)** – Safe deep merge of objects and arrays.
-- **[rapiq](https://github.com/tada5hi/rapiq)** – Typed REST queries: builders, parsers, URL codec and adapters.\
-  **Packages**
-  - `@rapiq/core`
-  - `@rapiq/codec-url`
-- **[authup python-sdk](https://github.com/authup/python-sdk)** – Python plugins for authup.\
-  **Packages**
-  - `pypi: authup`
+- **[rapiq](https://github.com/tada5hi/rapiq)** – Typed REST queries: builders, parsers, URL codec and adapters.
 ```
 
-`**Packages**` lists what to install. An item without a prefix is an npm package; other items name their source: `pypi:`, `action:` (GitHub Action), `image:` (container image) or `plugin:` (agent plugin). An entry without the block is one npm package with the entry's name. `##` headings group entries by topic.
+An entry does not say what to install; step 3 finds the package names and their registry in the repository. `##` headings group entries by topic.
 
 Which repository: the one the user names, else `$PACKAGE_LIST_REPO`, else `tada5hi/awesome`.
 
@@ -55,8 +49,10 @@ Run the lookup at the first of these moments:
    ```bash
    gh api repos/<owner>/<repo>/readme -H "Accept: application/vnd.github.raw"
    ```
-   Then read what the published package exposes, per entry type, each candidate in its own fresh temporary directory, removed afterwards:
-   - **npm** (no prefix) unpack the published tarball and start from the declaration entry that `package.json` names (`types`, or `types` under `exports`), not from an assumed `dist/`:
+   Find what it publishes: `name` in `package.json` (npm; in a monorepo, in each workspace's `package.json`), `pyproject.toml` or `setup.py` (PyPI), `action.yml` (GitHub Action), a `Dockerfile` (container image) or a plugin manifest (agent plugin). One repository can publish several.
+
+   Then read what the published package exposes, per kind, each candidate in its own fresh temporary directory, removed afterwards:
+   - **npm**: unpack the published tarball and start from the declaration entry that `package.json` names (`types`, or `types` under `exports`), not from an assumed `dist/`:
      ```bash
      d=$(mktemp -d) && (cd "$d" && npm pack <package> --silent | xargs tar -xzf)
      node -e "const p = require('$d/package/package.json'); console.log(p.types ?? p.typings, JSON.stringify(p.exports))"
@@ -64,10 +60,10 @@ Run the lookup at the first of these moments:
      rm -rf "$d"
      ```
      The grep is only a scan. An API counts only when it is reachable from that entry: exported there directly, in its `export { … }` list, or through an `export * from` chain you followed. If the package is already installed, read the same entry under `node_modules/<package>/`.
-   - **`pypi:`** `pip download <package> --no-deps -d "$d"`, unpack the wheel (`unzip`) or sdist (`tar`), and read the top-level module's `__init__.py` (and `__all__`).
-   - **`action:`** read `action.yml` (inputs, outputs) in the repository.
-   - **`image:`** read the README and Dockerfile in the repository.
-   - **`plugin:`** read the repository's skill or command listing (its `skills/` folder or plugin manifest).
+   - **PyPI**: `pip download <package> --no-deps -d "$d"`, unpack the wheel (`unzip`) or sdist (`tar`), and read the top-level module's `__init__.py` (and `__all__`).
+   - **GitHub Action**: read `action.yml` (inputs, outputs) in the repository.
+   - **Container image**: read the README and Dockerfile in the repository.
+   - **Agent plugin**: read the repository's skill or command listing (its `skills/` folder or plugin manifest).
 
    In a monorepo, also read the specific package's README; the root one is often only an overview:
    ```bash

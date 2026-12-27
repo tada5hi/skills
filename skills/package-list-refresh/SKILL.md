@@ -1,11 +1,11 @@
 ---
 name: package-list-refresh
-description: Refresh the user's awesome-style package list (default tada5hi/awesome) against GitHub and npm, then open a pull request. Finds new repositories, archived/renamed/removed ones, monorepo packages that appeared or vanished, and deprecated npm packages. Use when asked to "refresh/update/sync my package list", "add my new repo to the awesome list", after publishing a new package, or when package-list-query found the list stale.
+description: Refresh the user's awesome-style package list (default tada5hi/awesome) against GitHub and npm, then open a pull request. Finds new repositories, archived/renamed/removed ones, descriptions whose README has changed since, and entries with only deprecated npm packages. Use when asked to "refresh/update/sync my package list", "add my new repo to the awesome list", after publishing a new package, or when package-list-query found the list stale.
 license: Apache-2.0
 compatibility: Requires Node.js >= 18, git and the `gh` CLI authenticated with push access to the list repository.
 metadata:
   author: tada5hi
-  version: "2026.12.27"
+  version: "2026.12.28"
 allowed-tools: Bash(node:*) Bash(gh:*) Bash(git:*) Bash(mktemp:*) Read Edit Write AskUserQuestion
 ---
 
@@ -20,15 +20,16 @@ An awesome-style `README.md`, one entry per repository (see [package-list-query]
 ```md
 <!-- package-list
 owners: tada5hi, authup, routup
+refreshed: 2026-12-27
 exclude:
 - tada5hi/typescript-template: template
 - tada5hi/docker-scan: superseded by tada5hi/docken
-- @authup/*-console: app bundles
 -->
 ```
 
 - `owners`: accounts and orgs whose public repositories belong on the list. Repositories listed from other owners (an "Also maintaining" section) are checked but never proposed.
-- `exclude`: repositories or npm packages deliberately left out, each with a reason; `*` matches any characters. Forks, archived repositories and GitHub template repositories are skipped without an entry.
+- `refreshed`: the day every description was last compared with its README. The scan lists each entry whose README changed since; without the line, it lists all of them.
+- `exclude`: repositories deliberately left out, each with a reason; `*` matches any characters. Forks, archived repositories and GitHub template repositories are skipped without an entry.
 
 Which repository (`<list-repo>` below): the one the user names, else `$PACKAGE_LIST_REPO`, else `tada5hi/awesome`.
 
@@ -45,22 +46,21 @@ A list without the block: add it first, with `owners:` set to the list's owner p
    ```bash
    node <skill>/scripts/scan.mjs <dir>/README.md
    ```
-   Sections: entries that break the entry format, new repositories (with their public packages), gone/archived/private/renamed, package drift per monorepo, npm problems (deprecated, not published). On a rate limit or network error it aborts instead of reporting false findings; re-run it. `node <skill>/scripts/scan.mjs --test` runs its offline self-check.
+   Sections: entries that break the format, new repositories (with their public packages), gone/archived/private/renamed, READMEs changed since `refreshed:`, entries whose npm packages are all deprecated. On a rate limit or network error it aborts instead of reporting false findings; re-run it. `node <skill>/scripts/scan.mjs --test` runs its offline self-check.
 3. **Decide each finding:**
    | Finding | Action |
    |---------|--------|
-   | Entry that breaks the format (a list in the former one-line format reports every entry) | Fix the entry; a repository it links then stops showing up as new |
+   | Entry that breaks the format (a list with package names from an older version reports those entries) | Fix the entry; a repository it links then stops showing up as new |
    | New repo that ships something reusable | Add an entry in the fitting section; description from its README, not only the GitHub description |
    | New repo that is a profile, docs site, deployment, Helm chart, experiment or superseded | Add to `exclude:` with the reason |
    | Unclear (experiment or real library?) | Ask the user, batching all unclear repos into one question |
    | Archived, deleted, private | Remove the entry |
    | Renamed | Update the link and name |
-   | Listed package no longer in the repo | Remove it from the `**Packages**` block |
-   | Public but unlisted package | Add it if a consumer installs it directly; otherwise add it (or a pattern) to `exclude:` so it is not reported again |
-   | Deprecated npm package | Remove it, or the whole entry when everything is deprecated; name the successor in `exclude:` |
-4. **Keep the format strict**: one entry per repository, a bold link, an en dash, a description ending in a period. Add the `**Packages**` block, announced by a trailing backslash, unless the entry is a single npm package with the same name. Keep `## Contents` in sync when a section is added or emptied, and remove empty sections.
-5. **Re-run the scan.** Every section should now be empty.
-6. **Open a pull request.** Show the user the diff summary and wait for their go. Then write a PR body file (Write tool) listing added, removed and excluded repositories and packages, no AI attribution, and run:
+   | README changed | Read it and compare it with the description: fix claims that no longer hold, add capabilities a reader would look for, leave it alone otherwise |
+   | Every npm package deprecated | Remove the entry and add the repository to `exclude:`, naming the successor |
+4. **Keep the format strict**: one line per repository, a bold link, an en dash, a description ending in a period, no package names or install hints. Keep `## Contents` in sync when a section is added or emptied, and remove empty sections.
+5. **Set `refreshed:` to today and re-run the scan.** Every section should now be empty; a README that also changed today can still show up.
+6. **Open a pull request.** Show the user the diff summary and wait for their go. Then write a PR body file (Write tool) listing added, removed and excluded repositories and changed descriptions, no AI attribution, and run:
    ```bash
    git -C <dir> commit -am "chore: refresh package list"
    git -C <dir> push -u origin HEAD
