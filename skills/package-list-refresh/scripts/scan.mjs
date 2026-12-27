@@ -42,7 +42,10 @@ async function mapLimit(items, limit, fn) {
     return out;
 }
 
-const ENTRY = /^- \[([^\]]+)\]\(https:\/\/github\.com\/([^/\s)]+\/[^/\s)]+)\)\s+`(\w+):\s*([^`]+)`\s+[–-]\s+(.+)$/;
+const ENTRY_START = /^- (?:\*\*)?\[[^\]]+\]\(https:\/\/github\.com\//;
+// A trailing backslash (Markdown line break) announces the `**Packages**` block.
+const ENTRY = /^- \*\*\[([^\]]+)\]\(https:\/\/github\.com\/([^/\s)]+\/[^/\s)]+)\)\*\* – (.+?)(\\)?$/;
+const ITEM = /^ {2}- `(?:(\w+): )?([^`\s]+)`$/;
 
 export function parseList(source) {
     const markdown = source.replace(/\r\n?/g, '\n');
@@ -74,7 +77,10 @@ export function parseList(source) {
     const unparsed = [];
     let section = '';
 
-    for (const line of markdown.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+    const lines = markdown.replace(/<!--[\s\S]*?-->/g, '').split('\n');
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
         const heading = line.match(/^## (.+)$/);
 
         if (heading) {
@@ -83,20 +89,38 @@ export function parseList(source) {
             continue;
         }
 
-        const m = line.match(ENTRY);
-
-        if (m) {
-            entries.push({
-                section,
-                name: m[1],
-                repo: m[2],
-                marker: m[3],
-                packages: m[4].split(',').map((s) => s.trim()),
-                description: m[5],
-            });
-        } else if (/^- \[[^\]]+\]\(https:\/\/github\.com\//.test(line)) {
-            unparsed.push(line);
+        if (!ENTRY_START.test(line)) {
+            continue;
         }
+
+        const m = line.match(ENTRY);
+        const block = [];
+
+        while (/^\s+\S/.test(lines[i + 1] ?? '')) {
+            block.push(lines[++i]);
+        }
+
+        // Without a block, the entry is one npm package with the entry's name.
+        const items = block.slice(1).map((l) => l.match(ITEM));
+        const valid = m && (block.length ?
+            m[4] && block[0] === '  **Packages**' && items.length && items.every(Boolean) :
+            !m[4]);
+
+        if (!valid) {
+            unparsed.push(line);
+
+            continue;
+        }
+
+        entries.push({
+            section,
+            name: m[1],
+            repo: m[2],
+            packages: block.length ?
+                items.map((item) => ({ marker: item[1] ?? 'npm', name: item[2] })) :
+                [{ marker: 'npm', name: m[1] }],
+            description: m[3],
+        });
     }
 
     return {
@@ -201,7 +225,7 @@ async function scan(file) {
         out.push(`\n## ${title} (${lines.length})\n\n${lines.join('\n') || '_none_'}`);
     };
 
-    section('Lines that break the entry format', unparsed.map((line) => `- \`${line}\``));
+    section('Entries that break the format', unparsed.map((line) => `- \`${line}\``));
 
     const fields = 'nameWithOwner,description,isArchived,isFork,isTemplate,pushedAt';
     const owned = (await mapLimit(config.owners, 4, async (owner) => JSON.parse(
@@ -235,7 +259,9 @@ async function scan(file) {
         return problems.length ? `- ${e.repo}: ${problems.join(', ')}` : [];
     }));
 
-    const npmEntries = entries.filter((e) => e.marker === 'npm' && e.packages.every((p) => !p.includes('*')));
+    const npmEntries = entries
+        .map((e) => ({ repo: e.repo, packages: e.packages.filter((p) => p.marker === 'npm').map((p) => p.name) }))
+        .filter((e) => e.packages.length && e.packages.every((p) => !p.includes('*')));
     const actual = await mapLimit(npmEntries, 4, (e) => publicPackages(e.repo));
 
     section('Package drift', npmEntries.flatMap((e, i) => {
@@ -264,33 +290,48 @@ function selfTest() {
         unparsed,
     } = parseList([
         '<!-- package-list',
-        '- [name](https://github.com/owner/repo) `npm: a` – Format example, must not parse.',
+        '- **[name](https://github.com/owner/repo)** – Format example, must not parse.',
         'owners: a, b',
         'exclude:',
         '- a/old: superseded by a/new',
         '- @a/*-console: app bundles',
         '-->',
         '## HTTP',
-        '- [hapic](https://github.com/a/hapic) `npm: hapic, @hapic/oauth2` – Tiny HTTP client.',
-        '- [hevi-action](https://github.com/a/hevi-action) `action: a/hevi-action` – Runs hevi.',
-        '- [broken](https://github.com/a/broken) npm: broken - missing backticks.',
+        '- **[hapic](https://github.com/a/hapic)** – Tiny HTTP client.\\',
+        '  **Packages**',
+        '  - `hapic`',
+        '  - `@hapic/oauth2`',
+        '- **[smob](https://github.com/a/smob)** – Deep merge.',
+        '- **[hevi-action](https://github.com/a/hevi-action)** – Runs hevi.\\',
+        '  **Packages**',
+        '  - `action: a/hevi-action`',
+        '- [old](https://github.com/a/old-style) `npm: old` – Former one-line format.',
+        '- **[no-break](https://github.com/a/no-break)** – Block without a line break.',
+        '  **Packages**',
+        '  - `no-break`',
+        '- **[no-items](https://github.com/a/no-items)** – Block without items.\\',
+        '  **Packages**',
         '- not an entry',
     ].join('\r\n'));
 
-    assert.deepEqual(unparsed, ['- [broken](https://github.com/a/broken) npm: broken - missing backticks.']);
+    assert.deepEqual(unparsed, [
+        '- [old](https://github.com/a/old-style) `npm: old` – Former one-line format.',
+        '- **[no-break](https://github.com/a/no-break)** – Block without a line break.',
+        '- **[no-items](https://github.com/a/no-items)** – Block without items.\\',
+    ]);
     assert.deepEqual(pnpmGlobs("packages:\n  - 'packages/*' # libs\n  - apps/*\nonlyBuiltDependencies:\n  - esbuild\n"), ['packages/*', 'apps/*']);
     assert.deepEqual(config.owners, ['a', 'b']);
     assert.equal(config.exclude.get('a/old'), 'superseded by a/new');
-    assert.equal(entries.length, 2);
+    assert.equal(entries.length, 3);
     assert.deepEqual(entries[0], {
         section: 'HTTP',
         name: 'hapic',
         repo: 'a/hapic',
-        marker: 'npm',
-        packages: ['hapic', '@hapic/oauth2'],
+        packages: [{ marker: 'npm', name: 'hapic' }, { marker: 'npm', name: '@hapic/oauth2' }],
         description: 'Tiny HTTP client.',
     });
-    assert.equal(entries[1].marker, 'action');
+    assert.deepEqual(entries[1].packages, [{ marker: 'npm', name: 'smob' }]);
+    assert.deepEqual(entries[2].packages, [{ marker: 'action', name: 'a/hevi-action' }]);
     assert.ok(isExcluded(config, 'A/Old'));
     assert.ok(isExcluded(config, '@a/admin-console'));
     assert.ok(!isExcluded(config, '@a/console-kit'));
