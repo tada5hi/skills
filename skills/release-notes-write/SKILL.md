@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires a git repository with release tags and the `gh` CLI authenticated for the target repository.
 metadata:
   author: tada5hi
-  version: "2026.12.24"
+  version: "2026.12.28"
 allowed-tools: Bash(gh:*) Bash(git:*) Bash(curl:*) Bash(mktemp:*) Bash(grep:*) Bash(sort:*) Read Write Edit Glob Grep
 ---
 
@@ -76,6 +76,7 @@ An emoji plus a short title, then in this order:
 1. What changed, in one or two sentences.
 2. Why it matters: the failure it prevents, or what it now makes possible.
 3. A code sample. Use a `diff` fence for a before and after migration, a normal language fence otherwise.
+   For changed CLI output, use an image from the `terminal-image-create` skill if it is installed, captured at the tag.
 4. A caveat as a GitHub alert, when there is one.
 5. A `📖 [Page title](https://…)` link to the documentation.
 
