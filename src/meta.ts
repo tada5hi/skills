@@ -29,6 +29,7 @@ export const manual: string[] = [
     'readme-write',
     'refactor-plan-request',
     'release-notes-write',
+    'release-post-write',
     'release-versions-align',
     'skills-link',
     'ts-project-init',
