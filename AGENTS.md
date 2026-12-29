@@ -51,6 +51,7 @@ Each skill is a self-contained directory under `skills/` with a `SKILL.md` defin
 | [readme-write](skills/readme-write/) | Manual | Write a hero-led README with a "Why …?" section, theme-aware SVG logo and diagrams, verified samples |
 | [refactor-plan-request](skills/refactor-plan-request/) | Manual (frozen) | Create detailed refactor plans with tiny commits via user interview |
 | [release-notes-write](skills/release-notes-write/) | Manual | Write highlights-first GitHub release notes above the generated changelog |
+| [release-post-write](skills/release-post-write/) | Manual | Draft community posts that announce a project or release, one body per channel |
 | [release-versions-align](skills/release-versions-align/) | Manual | Align a linked release-please group by touching only the packages behind the group version |
 | [skills-link](skills/skills-link/) | Manual | Link skills into `.claude/skills/` for Claude Code discovery |
 | [ts-project-init](skills/ts-project-init/) | Manual | Scaffold a new TypeScript project from `tada5hi/typescript-template` |

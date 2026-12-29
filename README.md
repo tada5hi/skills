@@ -127,6 +127,7 @@ Skills marked *vendor* are synced from another repository; the source is linked.
 | [agent-docs-migrate](skills/agent-docs-migrate/) | Move an existing project's oversized agent docs into on-demand topic files with lint-enforced size limits |
 | [readme-write](skills/readme-write/) | Write a hero-led README with a "Why …?" section, theme-aware SVGs and verified samples |
 | [release-notes-write](skills/release-notes-write/) | Write highlights-first GitHub release notes above the generated changelog |
+| [release-post-write](skills/release-post-write/) | Draft community posts that announce a project or release, one body per channel |
 | [commit-message-generate](skills/commit-message-generate/) | Generate a Conventional Commits message for uncommitted changes |
 | [vitepress-site-redesign](skills/vitepress-site-redesign/) | Turn a default-looking VitePress site into a hero-led site with design tokens, landing sections and restyled chrome |
 | [writing-for-agents](skills/writing-for-agents/) | Write skills, `AGENTS.md` and `CLAUDE.md` so agents reach and follow them predictably (*vendor*, [mattpocock/skills](https://github.com/mattpocock/skills)) |
