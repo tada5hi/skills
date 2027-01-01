@@ -31,6 +31,7 @@ export const manual: string[] = [
     'release-notes-write',
     'release-versions-align',
     'skills-link',
+    'terminal-image-create',
     'ts-project-init',
     'type-boundaries-audit',
     'upstream-features-adopt',

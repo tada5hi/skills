@@ -53,6 +53,7 @@ Each skill is a self-contained directory under `skills/` with a `SKILL.md` defin
 | [release-notes-write](skills/release-notes-write/) | Manual | Write highlights-first GitHub release notes above the generated changelog |
 | [release-versions-align](skills/release-versions-align/) | Manual | Align a linked release-please group by touching only the packages behind the group version |
 | [skills-link](skills/skills-link/) | Manual | Link skills into `.claude/skills/` for Claude Code discovery |
+| [terminal-image-create](skills/terminal-image-create/) | Manual | Create a theme-aware SVG terminal window from a command's real output |
 | [ts-project-init](skills/ts-project-init/) | Manual | Scaffold a new TypeScript project from `tada5hi/typescript-template` |
 | [type-boundaries-audit](skills/type-boundaries-audit/) | Manual | Audit type boundary mismatches from casts and utility calls in TypeScript |
 | [upstream-features-adopt](skills/upstream-features-adopt/) | Manual | Find what new dependency versions let a project simplify, track it in one issue per package scope, adopt on request |

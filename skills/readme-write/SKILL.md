@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Previews SVGs with headless Chrome or Chromium (perl for the settled renders of animated SVGs, xmllint for the well-formedness check). Type-checking samples needs the project's TypeScript toolchain.
 metadata:
   author: tada5hi
-  version: "2026.12.11"
+  version: "2026.12.28"
 allowed-tools: Bash(bash:*) Bash(npx:*) Bash(npm:*) Bash(node:*) Bash(git:*) Bash(curl:*) Read Write Edit Glob Grep
 ---
 
@@ -118,6 +118,7 @@ Open every PNG the script wrote and check: overlapping labels, text running out 
 - Badges: three or four that measure something (version, CI, coverage), with alt text; no decorative or popularity badges. Same badge style across root and packages, with a version badge per package in the Packages table.
 - Star request: one per README, as a `> [!NOTE]` directly below the hero. Use the template's sentence and link the repository root, where the Star button is, not `/stargazers`. No star count, no reward for starring, and no promise of release notifications (those come from GitHub's Watch settings). In a monorepo, only the root README carries it. Keep a request the owner already wrote, and leave it out when the owner does not want one.
 - Images in package READMEs: npm resolves relative paths against the repository's default branch, never the tarball, so a published version shows whatever the branch holds today. Pin them to a tag or commit, or serve them from the published package via jsDelivr. The root README can use relative paths. Details and cache times: `references/rendering.md`.
+- CLI output: when seeing it helps the reader, create the image with the `terminal-image-create` skill if it is installed; otherwise use a `text` fence.
 
 ## Step 5: Verify
 

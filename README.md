@@ -157,6 +157,7 @@ Skills marked *vendor* are synced from another repository; the source is linked.
 | [pr-create](skills/pr-create/) | Open a pull request from the current branch with a Conventional Commits title and an evidence-based body, then await review and checks and investigate the feedback |
 | [pr-comments-investigate](skills/pr-comments-investigate/) | Check each PR review comment against the code and fix the real issues |
 | [release-versions-align](skills/release-versions-align/) | Give packages behind a linked release-please group a no-op `fix:` commit so they all release at the same version |
+| [terminal-image-create](skills/terminal-image-create/) | Turn a command's real output into a sharp SVG terminal window that follows GitHub's light and dark theme |
 | [ponytail](skills/ponytail/) | Force the smallest solution that works: YAGNI, standard library first (*vendor*, [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) |
 
 ### Code analysis
